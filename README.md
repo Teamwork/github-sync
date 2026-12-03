@@ -24,6 +24,8 @@ Create the next environment vars in your repository:
 **Please Note:** The Teamwork account associated with this API key is the account which these comments will be created under. If this user does not have permission to access a task's project, that task will be skipped and the workflow run will be marked as failed.
 
 ### Installation
+The action runs on any runner with bash 4 or later, curl and jq. GitHub-hosted Ubuntu runners have them.
+
 Create a new file `/.github/workflows/teamwork.yml` with the following:
 
 ```yaml

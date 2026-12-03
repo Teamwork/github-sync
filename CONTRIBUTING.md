@@ -2,11 +2,11 @@
 
 ## Setup local environment
 
-* [Install Docker](https://docs.docker.com/get-docker/)
+* Install bash 4 or later, curl, jq and python3
 
 ## Running the tests
 
-The tests run the action's Docker image against a mock Teamwork API (`tests/mock-teamwork.py`) and check what it sends:
+The tests run the action against a mock Teamwork API (`tests/mock-teamwork.py`) and check what it sends:
 
 ```
 ./tests/run.sh

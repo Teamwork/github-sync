@@ -4,7 +4,7 @@
   "pull_request": {
     "number": 42,
     "title": "Handle \"null\" in C:\\temp",
-    "body": "Task: http://teamwork:8080/app/tasks/1001",
+    "body": "Task: http://localhost:8080/app/tasks/1001",
     "html_url": "https://github.com/acme/webapp/pull/42",
     "head": {
       "ref": "feature/oauth",

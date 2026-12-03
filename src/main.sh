@@ -9,25 +9,25 @@ source "$PROJECT_HOME/src/teamwork.sh"
 main() {
   log::message "Running the process..."
 
-  # Ensure env vars and args exist
+  # Ensure env vars and tools exist
   ensure::env_variable_exist "GITHUB_REPOSITORY"
   ensure::env_variable_exist "GITHUB_EVENT_PATH"
   ensure::env_variable_exist "GITHUB_EVENT_NAME"
 
-  # $1 used to be GITHUB_TOKEN, which was never needed. The Teamwork token comes
-  # from the env var GitHub creates for the input, so it isn't on the command
-  # line; $3 is the fallback for running the image by hand.
-  export TEAMWORK_URI="$2"
-  export TEAMWORK_API_TOKEN="${INPUT_TEAMWORK_API_TOKEN:-$3}"
-  export AUTOMATIC_TAGGING="$4"
-  export WORKFLOW_STAGE_OPENED="$5"
-  export WORKFLOW_STAGE_MERGED="$6"
-  export WORKFLOW_STAGE_CLOSED="$7"
-  export LIGHTWEIGHT_COMMENT="$8"
+  ensure::command_exist "curl"
+  ensure::command_exist "jq"
+
+  export TEAMWORK_URI="${INPUT_TEAMWORK_URI:-}"
+  export TEAMWORK_API_TOKEN="${INPUT_TEAMWORK_API_TOKEN:-}"
+  export AUTOMATIC_TAGGING="${INPUT_AUTOMATIC_TAGGING:-}"
+  export WORKFLOW_STAGE_OPENED="${INPUT_WORKFLOW_STAGE_OPENED:-}"
+  export WORKFLOW_STAGE_MERGED="${INPUT_WORKFLOW_STAGE_MERGED:-}"
+  export WORKFLOW_STAGE_CLOSED="${INPUT_WORKFLOW_STAGE_CLOSED:-}"
+  export LIGHTWEIGHT_COMMENT="${INPUT_LIGHTWEIGHT_COMMENT:-}"
   # BOARD_COLUMN_* are deprecated aliases kept for backwards compatibility.
-  export BOARD_COLUMN_OPENED="${9:-}"
-  export BOARD_COLUMN_MERGED="${10:-}"
-  export BOARD_COLUMN_CLOSED="${11:-}"
+  export BOARD_COLUMN_OPENED="${INPUT_BOARD_COLUMN_OPENED:-}"
+  export BOARD_COLUMN_MERGED="${INPUT_BOARD_COLUMN_MERGED:-}"
+  export BOARD_COLUMN_CLOSED="${INPUT_BOARD_COLUMN_CLOSED:-}"
 
   # Fall back to the deprecated BOARD_COLUMN_* inputs when their WORKFLOW_STAGE_*
   # replacements are not set.
