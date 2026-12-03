@@ -10,7 +10,7 @@ github::get_action() {
 
 github::get_pr_body() {
   jq --raw-output .pull_request.body "$GITHUB_EVENT_PATH" |\
-    awk '/^[[:space:]]*(```|~~~)/ { fenced = !fenced } !fenced { sub(/^#{1,3} /, "#### ") } { print }'
+    awk '/^[[:space:]]*(```|~~~)/ { fenced = !fenced } !fenced { sub(/^##?#? /, "#### ") } { print }'
 }
 
 github::get_head_ref() {
@@ -26,7 +26,7 @@ github::get_pr_url() {
 }
 
 github::get_pr_title() {
-  jq --raw-output '.pull_request.title | trim' "$GITHUB_EVENT_PATH"
+  jq --raw-output '.pull_request.title | sub("^\\s+"; "") | sub("\\s+$"; "")' "$GITHUB_EVENT_PATH"
 }
 
 github::get_pr_patch_stats() {

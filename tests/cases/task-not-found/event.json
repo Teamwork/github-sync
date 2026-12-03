@@ -4,7 +4,7 @@
   "pull_request": {
     "number": 42,
     "title": "Add OAuth login",
-    "body": "Tasks: http://teamwork:8080/app/tasks/9999 and http://teamwork:8080/app/tasks/1001",
+    "body": "Tasks: http://localhost:8080/app/tasks/9999 and http://localhost:8080/app/tasks/1001",
     "html_url": "https://github.com/acme/webapp/pull/42",
     "head": {
       "ref": "feature/oauth",
